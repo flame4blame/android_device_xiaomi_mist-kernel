@@ -8,11 +8,13 @@ UNPACKBOOTIMG=../../../system/tools/mkbootimg/unpack_bootimg.py
 ROM_ZIP=$1
 
 declare -a DTBO_PANEL_PATCHES=(
-    "Flame:dsi_panel_c3f_35_02_0d_hd_video"
-    "Flame:dsi_panel_c3f_37_02_0b_hd_video"
-	"Flame:dsi_panel_c3f_43_02_0a_hd_video"
-	"Flame:dsi_panel_c3f_43_02_0g_hd_video"
-	"Flame:dsi_panel_c3f_46_03_0c_hd_video"
+    "Mist:dsi_p19_38_0e_0a_video_dphy"
+    "Mist:dsi_p19_41_02_0b_video_dphy"
+    "Mist:dsi_p19_38_0e_0a_p20_video_dphy"
+    "Mist:dsi_p19_38_0e_0a_new_p10_video_dphy"
+    "Mist:dsi_p19_38_0e_0a_new_p11_video_dphy"
+    "Mist:dsi_p19_38_0e_0a_new_p20_video_dphy"
+    "Mist:dsi_p19_38_0e_0a_mp_video_dphy"
 )
 
 error_handler() {
