@@ -142,16 +142,22 @@ for module in "${RECOVERY_MODULES[@]}"; do
 done
 
 # SYSTEM_DLKM
-echo "Extracting the dlkm kernel modules"
+echo "Extracting the system dlkm kernel modules"
 out=$extract_out/system_dlkm
 
 echo "Extracting at $out"
 fsck.erofs --extract="$out" $(get_path system_dlkm.img)
 
-echo "Done. Extracting the system dlkm"
-
 echo "Copying all system dlkm modules"
-cp -r $out/lib/modules/6.6* ./modules/system_dlkm/
+src=$(echo "$out"/lib/modules/*/)
+
+# Flatten all .ko files into one directory
+find "$src" -type f -name "*.ko" -exec cp {} ./modules/system_dlkm/ \;
+
+# modules.load lists kernel/... paths; keep only the file names
+sed 's|.*/||' "${src}modules.load" > ./modules/system_dlkm/modules.load
+
+echo "Done. Extracting the system dlkm"
 
 # Extract DTBO and DTBs
 echo "Extracting DTBO and DTBs"
